@@ -2,12 +2,12 @@
  * Wide character String function definitions
  */
 
+#include <stdint.h>
 #include <stdlib.h>
 
 #include "wstring.h"
 
-/* Define struct WString here. */
-// defined in dynamic_array.h because then I can interact with dynamic arrays in files #included
+// MARK: string stuffs
 
 #define INITIAL_SIZE 8
 #define X(p)                                                                                       \
@@ -21,13 +21,14 @@ WString *ws_new(void)
     X(new);
 
     new->count = 0;
-    new->data = malloc((sizeof(wchar_t) * INITIAL_SIZE));
+    new->data = malloc((sizeof(wchar_t) * (INITIAL_SIZE + 1)));
     new->capacity = INITIAL_SIZE;
     if (!new->data) {
         free(new->data);
         free(new);
         return NULL;
     }
+    new->data[0] = L'\0';
     return new;
 }
 
@@ -46,17 +47,24 @@ size_t ws_count(const WString *a)
     return a->count;
 }
 
+const wchar_t *ws_cstr(const WString *a)
+{
+    return a ? a->data : L"";
+}
+
 bool ws_reserve(WString *a, size_t n)
 {
     if (!a)
         return false;
     if (n <= a->capacity)
         return true;
-    wchar_t *newmem = malloc(sizeof(wchar_t) * n);
+    if (n > SIZE_MAX / sizeof(wchar_t) - 1)
+        return false;
+    wchar_t *newmem = malloc(sizeof(wchar_t) * (n + 1));
     if (!newmem)
         return false;
 
-    for (size_t i = 0; i < a->count; i++)
+    for (size_t i = 0; i <= a->count; i++)
         newmem[i] = a->data[i];
     free(a->data);
     a->data = newmem;
@@ -74,7 +82,7 @@ bool ws_add(WString *a, wchar_t value)
             return false;
 
     a->data[a->count] = value;
-    a->count++;
+    a->data[++a->count] = L'\0';
     return true;
 }
 
@@ -91,7 +99,7 @@ bool ws_insert(WString *a, size_t i, wchar_t value)
         a->data[j] = a->data[j - 1];
     }
     a->data[i] = value;
-    a->count++;
+    a->data[++a->count] = L'\0';
     return true;
 }
 
@@ -157,7 +165,7 @@ bool ws_remove_at(WString *a, size_t i, wchar_t *out)
     for (size_t j = i; j < a->count - 1; j++) {
         a->data[j] = a->data[j + 1];
     }
-    a->count--;
+    a->data[--a->count] = L'\0';
     return true;
 }
 
@@ -169,7 +177,7 @@ bool ws_remove(WString *a, wchar_t value)
         if (a->data[i] == value) {
             for (size_t j = i; j < a->count - 1; j++)
                 a->data[j] = a->data[j + 1];
-            a->count--;
+            a->data[--a->count] = L'\0';
             return true;
         }
     }
@@ -181,6 +189,7 @@ void ws_clear(WString *a)
     if (!a)
         return;
     a->count = 0;
+    a->data[0] = L'\0';
 }
 
 /*** CUSTOM ONES (3 small) ****/
@@ -210,7 +219,7 @@ bool ws_reverse(ws a)
 
 bool ws_add_all(ws a, wchar_t *values, size_t n)
 {
-    if (!a || !values || !ws_reserve(a, a->count + n))
+    if (!a || !values || n > SIZE_MAX - a->count || !ws_reserve(a, a->count + n))
         return false;
     for (size_t i = 0; i < n; i++)
         ws_add(a, values[i]);

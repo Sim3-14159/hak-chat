@@ -2,8 +2,8 @@
  * Wide character String function delcarations
  */
 
-#ifndef DYNAMIC_ARRAY_H
-#define DYNAMIC_ARRAY_H
+#ifndef WSTRING_H
+#define WSTRING_H
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -31,6 +31,9 @@ void ws_free(WString *a);
 
 /* The number of wchar_ts in a. 0 if a is NULL. */
 size_t ws_count(const WString *a);
+
+/* Borrow the NUL-terminated text until the next edit or free. */
+const wchar_t *ws_cstr(const WString *a);
 
 /* A hint that a will soon hold at least n wchar_ts, so it can make room now. Returns true
    if a can now hold n wchar_ts without allocating again. Returns false, and leaves a

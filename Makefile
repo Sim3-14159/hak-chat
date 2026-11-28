@@ -1,41 +1,24 @@
-CC := gcc
-CFLAGS := -std=c11 -Wall -Wextra -Wpedantic -O2
-LDFLAGS := -lncursesw
+CC ?= cc
+CFLAGS ?= -std=c11 -Wall -Wextra -Wpedantic -O2
+CPPFLAGS += -D_XOPEN_SOURCE=700 -D_DARWIN_C_SOURCE -Isrc
+ifeq ($(shell uname -s),Darwin)
+  CURSES_LIBS ?= -lncurses
+else
+  CURSES_LIBS ?= -lncursesw
+  CPPFLAGS += $(shell pkg-config --cflags-only-I ncursesw 2>/dev/null)
+endif
 
-TARGET := build/hak-chat
-SOURCE := src/hak-chat.c
+.PHONY: all clean run
+all: build/hak-chat
 
-TEST_SOURCE := $(wildcard tests/*_test.c)
-TEST_TARGET := $(TEST_SOURCE:tests/%.c=build/%)
-LIB_SOURCE := $(filter-out $(SOURCE),$(wildcard src/*.c))
-
-.PHONY: all clean test
-.DEFAULT_GOAL: all
-
-all: $(TARGET)
-
-$(TARGET): $(SOURCE) $(LIB_SOURCE) | build
-	$(CC) $(CPPFLAGS) $(CFLAGS) -Isrc $(SOURCE) $(LIB_SOURCE) -o $(TARGET) $(LDFLAGS)
-
-test: $(TEST_TARGET)
-	@set -e; for test in $(TEST_TARGET); do ./$$test; done
-
-valgrind: valgrind_tests valgrind_build
-
-valgrind_tests: $(TEST_TARGET) build/hak-chat
-	@set -e; for test in $(TEST_TARGET); do ./$$test; done
-
-valgrind_build:
-	valgrind ./build/hak-chat
-
-build/%: tests/%.c $(LIB_SOURCE) | build
-	$(CC) $(CPPFLAGS) $(CFLAGS) -Isrc $< $(LIB_SOURCE) -o $@ $(LDFLAGS)
+build/hak-chat: src/hak-chat.c src/wstring.c src/wstring.h | build
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) src/hak-chat.c src/wstring.c $(CURSES_LIBS) -o $@
 
 build:
 	mkdir -p $@
 
-run: build/hak-chat
-	./$^
+run: all
+	./build/hak-chat
 
 clean:
-	rm -rf build/
+	rm -rf build

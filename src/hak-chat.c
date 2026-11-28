@@ -3,14 +3,14 @@
 #include "wstring.h"
 
 #include <locale.h>
-#include <ncursesw/ncurses.h>
+#include <ncurses.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <wchar.h>
 
 #define CTRL(c) ((c) & 0x1F)
 
-int main()
+int main(void)
 {
     typedef struct WString *ws;
 
