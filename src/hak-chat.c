@@ -1,121 +1,149 @@
-#define _XOPEN_SOURCE_EXTENDED
-// allow wide char stuff
 #include "wstring.h"
 
 #include <locale.h>
 #include <ncurses.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <wchar.h>
+#include <wctype.h>
 
-#define CTRL(c) ((c) & 0x1F)
+#define CTRL(ch) ((ch) & 0x1f)
+
+typedef struct {
+    int row;
+    int col;
+} DraftPos;
+
+// MARK: draw the draft stuffs
+static DraftPos walk_draft(const WString *draft, size_t cursor, int width,
+                          int top, int first_row, int shown_rows)
+{
+    DraftPos pos = {0, 0};
+    DraftPos caret = pos;
+    const wchar_t *text = ws_cstr(draft);
+    size_t length = ws_count(draft);
+
+    for (size_t i = 0; i < length; i++) {
+        wchar_t ch = text[i];
+        int cells = ch == L'\n' ? 0 : wcwidth(ch);
+
+        // the border has worked very hard to stay out of this draft
+        if (pos.col + cells > width) {
+            pos.row++;
+            pos.col = 0;
+        }
+        if (i == cursor)
+            caret = pos;
+        if (ch == L'\n') {
+            pos.row++;
+            pos.col = 0;
+            continue;
+        }
+        if (pos.row >= first_row && pos.row - first_row < shown_rows)
+            mvaddnwstr(top + pos.row - first_row, 1 + pos.col, text + i, 1);
+        pos.col += cells;
+    }
+    return cursor == length ? pos : caret;
+}
+
+static void draw_editor(const WString *draft, size_t cursor)
+{
+    int rows, cols;
+    getmaxyx(stdscr, rows, cols);
+    erase();
+    if (rows < 6 || cols < 6) {
+        refresh();
+        return;
+    }
+
+    int top = rows - 6;
+    int shown = 4;
+    int width = cols - 4;
+    DraftPos caret = walk_draft(draft, cursor, width, 0, 0, 0);
+    int first = caret.row < shown ? 0 : caret.row - shown + 1;
+
+    mvhline(top, 0, ACS_HLINE, cols);
+    mvaddnstr(top, 2, " draft ", cols - 3); // replace with hak-chat or username or smthn
+    mvhline(rows - 1, 0, ACS_HLINE, cols - 1);
+    mvvline(top + 1, 0, ACS_VLINE, shown);
+    mvvline(top + 1, cols - 1, ACS_VLINE, shown);
+    if (!ws_count(draft))
+        mvaddnstr(top + 1, 1, "Type something...", width); // also modular, replace with whatever u want
+    else
+        walk_draft(draft, cursor, width, top + 1, first, shown);
+    move(top + 1 + caret.row - first, 1 + caret.col);
+    refresh();
+}
+
+// MARK: keyboard stuffs
+static void add_char(WString *draft, size_t *cursor, wchar_t ch)
+{
+    if (ws_insert(draft, *cursor, ch))
+        (*cursor)++;
+}
+
+static void backspace(WString *draft, size_t *cursor)
+{
+    if (*cursor)
+        ws_remove_at(draft, --(*cursor), NULL);
+}
 
 int main(void)
 {
-    typedef struct WString *ws;
-
-    setlocale(LC_ALL, ""); // enable UTF-8
+    setlocale(LC_ALL, "");
+    WString *draft = ws_new();
+    if (!draft)
+        return 1;
+    size_t cursor = 0;
     initscr();
+    raw();
     noecho();
-    cbreak(); // no buffering
-    keypad(stdscr, true); // enable arrow and f keys
-    curs_set(TRUE); // Show terminal cursor.
+    keypad(stdscr, true);
 
-    ws message = ws_new();
-    const wchar_t initial_content[] = L"Type something...\n";
-    for (size_t i = 0; i < wcslen(initial_content); i++)
-        ws_add(message, initial_content[i]);
-
-    if (LINES < 10 || COLS < 30) {
-        endwin();
-        fprintf(stderr, "Terminal is too small.\nPlease resize it to at least 30x10.\n");
-        return 1;
-    }
-
-    WINDOW *editor = newwin(5, COLS, LINES - 5, 0);
-
-    if (!editor) {
-        endwin();
-        fprintf(stderr, "Failed to create window\n");
-        return 1;
-    }
-
-    refresh();
-
-    keypad(editor, true);
-    werase(editor);
-    box(editor, 0, 0);
-    wmove(editor, 1, 1);
-    waddnwstr(editor, message->data, message->count);
-    wrefresh(editor);
-
-    // MAIN EVENT LOOP
-    bool running = true;
-    while (running) {
-        wint_t ch;
-        int result = wget_wch(stdscr, &ch);
-
-        switch (result) {
-            case OK: // Normal character
-                // newline (can be OK , L'\n' or KEY_CODE_YES , KEY_ENTER)
-                if (ch == L'\n' || ch == L'\r') {
-                    ws_add(message, L'\n');
-                } // backspace (can be OK - 127 or KEY_CODE_YES - KEY_BACKSPACE)
-                else if (ch == 127) {
-                    ws_pop(message);
-                } // Printable Unicode character.
-                else if (ch >= L' ') {
-                    ws_add(message, ch);
-                } // quit
-                else if (ch == CTRL(L'x') || ch == CTRL(L'q') || ch == CTRL(L'c'))
-                    running = false;
-
-                break;
-
-            case KEY_CODE_YES: // Special key
-                switch (ch) {
-                    case KEY_LEFT:
-                        // move_left(text); break; case KEY_RIGHT: move_right(text); break; case KEY_UP: move_up(text); break; case KEY_DOWN: move_down(text); break;
-
-                    case KEY_BACKSPACE:
-                        // backspace(text);
-                        ws_pop(message);
-                        break;
-
-                    case KEY_DC:
-                        // delete_char(text);
-                        break;
-
-                    case KEY_ENTER:
-                        // new_line(text);
-                        break;
-
-                    case KEY_RESIZE:
-                        // getmaxyx(stdscr, height, width);
-                        // // TODO: get rid of dependency on -4
-                        // // (right now there are a lot of hardcoded numbers)
-                        // height -= 4;
-                        // width -= 4;
-                        break;
-                }
-
-                break;
+    for (;;) {
+        draw_editor(draft, cursor);
+        wint_t key;
+        int kind = get_wch(&key);
+        if (kind == ERR)
+            break;
+        if (kind == KEY_CODE_YES) {
+            switch (key) {
+                case KEY_LEFT:
+                    if (cursor)
+                        cursor--;
+                    break;
+                case KEY_RIGHT:
+                    if (cursor < ws_count(draft))
+                        cursor++;
+                    break;
+                case KEY_HOME:
+                    cursor = 0;
+                    break;
+                case KEY_END:
+                    cursor = ws_count(draft);
+                    break;
+                case KEY_DC:
+                    ws_remove_at(draft, cursor, NULL);
+                    break;
+                case KEY_BACKSPACE:
+                    backspace(draft, &cursor);
+                    break;
+                case KEY_ENTER:
+                    add_char(draft, &cursor, L'\n');
+                    break;
+                default:
+                    break;
+            }
+        } else if (key == CTRL('Q') || key == CTRL('X') || key == CTRL('C')) {
+            break;
+        } else if (key == 127 || key == CTRL('H')) {
+            backspace(draft, &cursor);
+        } else if (key == L'\r' || key == L'\n') {
+            add_char(draft, &cursor, L'\n');
+        } else if (iswprint(key)) {
+            add_char(draft, &cursor, (wchar_t)key);
         }
-
-        werase(editor);
-        box(editor, 0, 0);
-        wmove(editor, 1, 1);
-        waddnwstr(editor, message->data, message->count);
-        wrefresh(editor);
     }
 
-    // END
     endwin();
-
-    fprintf(stdout, "[Exit]\n");
-    fflush(stdout);
-
-    ws_free(message);
-
+    ws_free(draft);
     return 0;
 }
