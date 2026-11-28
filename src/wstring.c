@@ -1,5 +1,5 @@
 /**
- * Wide character String function definitions
+ * Wide character String function definitions 
  */
 
 #include <stdint.h>
