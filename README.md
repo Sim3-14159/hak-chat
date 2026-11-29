@@ -13,3 +13,22 @@ Note that hak-chat only works on POSIX systems.
 ```bash
 make all
 ```
+
+## Try the room
+
+Build with `make all`. Run `./build/hakd` in one terminal, then run
+`./build/hak-chat` in another. The draft wraps as you type. Enter adds a
+line, Ctrl-S sends, and Ctrl-Q quits. `/42` sends the answer to the room.
+
+Read the room log or send a line without opening the editor:
+
+```sh
+./build/hak-chat-cli --history
+./build/hak-chat-cli --send "hello"
+```
+
+The default room is private to your account. Use `HAK_CHAT_ROOM` to point
+the daemon and clients at the same room directory. For a shared room, the
+daemon's account should own the directory. Set the directory group to the
+chat users' group and its permissions to `2750`, then start
+`./build/hakd --shared` with `HAK_CHAT_ROOM` set to that directory.

@@ -3,22 +3,21 @@
 
 #include <wchar.h>
 
+// the caller ignores EMPTY, sends the draft for MESSAGE, sends the reply for
+// COMMAND, and shows the reply locally for ERROR.
 typedef enum {
-  HAK_WRITER_EMPTY,
-  HAK_WRITER_MESSAGE,
-  HAK_WRITER_COMMAND
-} 
-hakWriterKind;
+    HAK_WRITER_EMPTY,
+    HAK_WRITER_MESSAGE,
+    HAK_WRITER_COMMAND,
+    HAK_WRITER_ERROR
+} hakWriterKind;
 
 typedef struct {
-  hakWriterKind kind;
-  const wchar_t *reply;
-} 
-hakWriterResult;
+    hakWriterKind kind;
+    const wchar_t *reply; // fixed text, leave its memory alone :D
+} hakWriterResult;
 
-// takes ws_cstr(message), NULL or just whitespace counts as empty
-// doesnt change the input. reply is fixed text (or NULL), dont free it
-// MESSAGE means normal text, doesnt mean it got sent
+// MESSAGE means send the input. COMMAND means send the reply.
 hakWriterResult hak_writer_handle(const wchar_t *line);
 
 #endif
