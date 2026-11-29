@@ -224,20 +224,22 @@ int main(void)
                     backspace(draft, &cursor);
                     break;
                 case KEY_ENTER:
-                    add_char(draft, &cursor, L'\n');
+                    send_draft(draft, &cursor, notice);
                     break;
                 default:
                     break;
             }
         } else if (key == CTRL('Q') || key == CTRL('X') || key == CTRL('C')) {
             break;
-        } else if (key == CTRL('S')) {
-            // enter still adds a newline. ctrl-s is what actually sends the draft.
-            send_draft(draft, &cursor, notice);
-        } else if (key == 127 || key == CTRL('H')) {
+        } else if (key == CTRL('^')) {
+            // Shift+Enter inserts a newline.
+            add_char(draft, &cursor, L'\n');
+        } 
+        else if (key == 127 || key == CTRL('H')) {
             backspace(draft, &cursor);
         } else if (key == L'\r' || key == L'\n') {
-            add_char(draft, &cursor, L'\n');
+            // Regular Enter sends.
+            send_draft(draft, &cursor, notice);
         } else if (iswprint(key)) {
             add_char(draft, &cursor, (wchar_t)key);
         }

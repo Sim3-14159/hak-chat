@@ -244,12 +244,12 @@ int main(int argc, char **argv)
     // files start private until we explicitly set their permissions.
     umask(0077);
     if (!enter_room(room, shared)) {
-        perror("HakD opening room directory");
+        perror("HakD opening room directory...");
         return 1;
     }
     struct stat dir;
     if (stat(".", &dir) != 0) {
-        perror("HakD reading room permissions");
+        perror("HakD reading room permissions...");
         return 1;
     }
     int log = open_log(shared, dir.st_gid);

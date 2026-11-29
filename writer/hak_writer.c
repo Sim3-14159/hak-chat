@@ -19,6 +19,7 @@ static hakWriterResult answer_to_everything(const wchar_t *args)
         L"42: the answer to life, the universe, and everything."};
 }
 
+//MARK: COMMANDS YIPEE
 // add commands here, otherwise we get an if statement for every thought we've ever had
 static const Command commands[] = {
     {L"/42", answer_to_everything},
