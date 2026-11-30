@@ -232,7 +232,7 @@ int main(void)
         } else if (key == CTRL('Q') || key == CTRL('X') || key == CTRL('C')) {
             break;
         } else if (key == CTRL('E')) {
-            // Shift+Enter inserts a newline.
+            // ctrl e inserts newline
             add_char(draft, &cursor, L'\n');
         } 
         else if (key == 127 || key == CTRL('H')) {

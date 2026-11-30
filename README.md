@@ -17,8 +17,8 @@ make all
 ## Try the room
 
 Build with `make all`. Run `./build/hakd` in one terminal, then run
-`./build/hak-chat` in another. The draft wraps as you type. Enter adds a
-line, Ctrl-S sends, and Ctrl-Q quits. `/42` sends the answer to the room.
+`./build/hak-chat` in another. The draft wraps as you type. ctrl-e adds a
+line, Enter sends, and Ctrl-Q quits. `/42` sends the answer to the room.
 
 Read the room log or send a line without opening the editor:
 
