@@ -1,3 +1,4 @@
+#!/bin/bash
 while true; do
 
   clear
@@ -12,7 +13,7 @@ while true; do
 
 EOF
 
-  sleep 0.15
+  sleep 0.1
   clear
   cat <<EOF
               _______                                                                         
@@ -25,7 +26,7 @@ EOF
 
 EOF
 
-  sleep 0.15
+  sleep 0.1
   clear
   cat <<EOF
               _______                                                                         
@@ -38,7 +39,7 @@ EOF
 
 EOF
 
-  sleep 0.15
+  sleep 0.1
   clear
   cat <<EOF
               _______                                                                         
@@ -51,7 +52,7 @@ EOF
 
 EOF
 
-  sleep 0.15
+  sleep 0.1
   clear
   cat <<EOF
               _______                                                                         
@@ -64,7 +65,7 @@ EOF
 
 EOF
 
-  sleep 0.15
+  sleep 0.1
   clear
   cat <<EOF
               _______                                                                         
@@ -77,7 +78,7 @@ EOF
 
 EOF
 
-  sleep 0.15
+  sleep 0.1
   clear
   cat <<EOF
               _______                                                                         
@@ -90,7 +91,7 @@ EOF
 
 EOF
 
-  sleep 0.15
+  sleep 0.1
   clear
   cat <<EOF
               _______                                                                         
@@ -103,6 +104,6 @@ EOF
 
 EOF
 
-  sleep 0.15
+  sleep 0.1
 
 done
