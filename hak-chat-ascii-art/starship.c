@@ -6,7 +6,7 @@
 #define loopCount 1000 // make this variable later
 
 int main(void) {
-    const char *frames[FrameCount][ArtHeight] {
+    const char *frames[FrameCount][ArtHeight] = /* i might be the dumbest person alive CAUSE I FORGOT THIS = BEFORE :( */{
         {}, // hit enter inside curly braces and paste art here
         {}, // hit enter inside curly braces and paste art here
         {}, // hit enter inside curly braces and paste art here
