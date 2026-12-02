@@ -146,7 +146,7 @@ int main(void) {
          ░░▒▒▒▓▓▓▒▒▒░░
           ░░▒▒▒▒▒▒▒░░
         "}, // hit enter inside curly braces and paste art here
-        {LR"    .
+        {L"    .
               /O\
              /OOO\
             (OOOOO)
