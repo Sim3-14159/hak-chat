@@ -1,9 +1,13 @@
+// code to run an animation! to use just copy it over to a new file and paste your ascii art into
+// the frames array and set the ArtHeight and ArtWidth and FrameCount and LoopCount variables
+// to whatever fits your art!
+
 #include <ncurses.h>
 
-#define FrameCount 4
-#define ArtHeight 4 // make this variable later
-#define ArtWidth 4 // make this variable later
-#define loopCount 1000 // make this variable later
+int FrameCount = 4; // make modular later
+int ArtHeight = 43; // make modular later
+int ArtWidth = 15; // make modular later
+int loopCount = 1000; // make modular later
 
 int main(void) {
     const char *frames[FrameCount][ArtHeight] = /* i might be the dumbest person alive CAUSE I FORGOT THIS = BEFORE :( */{
