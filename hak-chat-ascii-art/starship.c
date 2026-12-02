@@ -11,7 +11,7 @@
 
 int main(void) {
     const char *frames[FrameCount][ArtHeight] = /* i might be the dumbest person alive CAUSE I FORGOT THIS = BEFORE :( */{
-        {'
+        {LR"
                .
               /O\
              /OOO\
@@ -55,8 +55,9 @@ int main(void) {
           ░▒▓▓▓▓▓▓▓▒░
          ░░▒▒▓▓▓▓▓▒▒░░
         ░░░░▒▒▓▓▓▒▒░░░░
-        '},
-        {'     .
+        "},
+        {LR"     
+               .
               /O\
              /OOO\
             (OOOOO)
@@ -99,8 +100,9 @@ int main(void) {
           ░▒▒▓▓▓▓▓▒▒░
          ░░▒▒▒▓▓▓▒▒▒░░
         ░░░░▒▒▒▒▒▒▒░░░░
-        '}, // hit enter inside curly braces and paste art here
-        {'.    .
+        "}, // hit enter inside curly braces and paste art here
+        {LR"
+               .
               /O\
              /OOO\
             (OOOOO)
@@ -143,8 +145,8 @@ int main(void) {
           ░▒▒▓▓▓▓▓▒▒░
          ░░▒▒▒▓▓▓▒▒▒░░
           ░░▒▒▒▒▒▒▒░░
-        '}, // hit enter inside curly braces and paste art here
-        {'.    .
+        "}, // hit enter inside curly braces and paste art here
+        {LR"    .
               /O\
              /OOO\
             (OOOOO)
@@ -187,7 +189,7 @@ int main(void) {
           ░▒▒▓▓▓▓▓▒▒░
          ░░▒▒▒▓▓▓▒▒▒░░
           ░░▒▒▒▒▒▒▒░░
-        '}
+        "}
     };
 
 
