@@ -4,17 +4,190 @@
 
 #include <ncurses.h>
 
-int FrameCount = 4; // make modular later
-int ArtHeight = 43; // make modular later
-int ArtWidth = 15; // make modular later
-int loopCount = 1000; // make modular later
+#define FrameCount 4 
+#define ArtHeight 43 
+#define ArtWidth 15 
+#define loopCount 1000 
 
 int main(void) {
     const char *frames[FrameCount][ArtHeight] = /* i might be the dumbest person alive CAUSE I FORGOT THIS = BEFORE :( */{
-        {}, // hit enter inside curly braces and paste art here
-        {}, // hit enter inside curly braces and paste art here
-        {}, // hit enter inside curly braces and paste art here
-        {} // hit enter inside curly braces and paste art here
+        {'
+               .
+              /O\
+             /OOO\
+            (OOOOO)
+            |OOOOO|
+           /|OOOOO|\
+          /O|OOOOO|O\
+          |O|OOOOO|O|
+          |O|OOOOO|O|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |█████|
+          ##|█████|##
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+             vVvVv
+             ░▓▓▓░
+             ░▓▓▓░
+             ░▓▓▓░
+             ░▓▓▓░
+            ░▒▓▓▓▒░
+            ░▒▓▓▓▒░
+           ░▒▓▓▓▓▓▒░
+          ░▒▓▓▓▓▓▓▓▒░
+          ░▒▓▓▓▓▓▓▓▒░
+         ░░▒▒▓▓▓▓▓▒▒░░
+        ░░░░▒▒▓▓▓▒▒░░░░
+        '},
+        {'     .
+              /O\
+             /OOO\
+            (OOOOO)
+            |OOOOO|
+           /|OOOOO|\
+          /O|OOOOO|O\
+          |O|OOOOO|O|
+          |O|OOOOO|O|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |█████|
+          ##|█████|##
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+             vVvVv
+             ░▒▓▒░
+             ░▒▓▒░
+             ░▒▓▒░
+             ░▒▓▒░
+            ░▒▒▓▒▒░
+            ░▒▓▓▓▒░
+           ░▒▒▓▓▓▒▒░
+          ░▒▒▓▓▓▓▓▒▒░
+          ░▒▒▓▓▓▓▓▒▒░
+         ░░▒▒▒▓▓▓▒▒▒░░
+        ░░░░▒▒▒▒▒▒▒░░░░
+        '}, // hit enter inside curly braces and paste art here
+        {'.    .
+              /O\
+             /OOO\
+            (OOOOO)
+            |OOOOO|
+           /|OOOOO|\
+          /O|OOOOO|O\
+          |O|OOOOO|O|
+          |O|OOOOO|O|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |█████|
+          ##|█████|##
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+             vVvVv
+             ░▒▓▒░
+             ░▒▓▒░
+             ░▒▓▒░
+             ░▒▓▒░
+            ░▒▒▓▒▒░
+            ░▒▓▓▓▒░
+           ░▒▒▓▓▓▒▒░
+          ░▒▒▓▓▓▓▓▒▒░
+          ░▒▒▓▓▓▓▓▒▒░
+         ░░▒▒▒▓▓▓▒▒▒░░
+          ░░▒▒▒▒▒▒▒░░
+        '}, // hit enter inside curly braces and paste art here
+        {'.    .
+              /O\
+             /OOO\
+            (OOOOO)
+            |OOOOO|
+           /|OOOOO|\
+          /O|OOOOO|O\
+          |O|OOOOO|O|
+          |O|OOOOO|O|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |OOOOO|
+            |█████|
+          ##|█████|##
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+            |█████|
+             vVvVv
+             ░▒▓▒░
+             ░▒▓▒░
+             ░▒▓▒░
+             ░▒▓▒░
+            ░▒▒▓▒▒░
+            ░▒▓▓▓▒░
+           ░▒▒▓▓▓▒▒░
+          ░▒▒▓▓▓▓▓▒▒░
+          ░▒▒▓▓▓▓▓▒▒░
+         ░░▒▒▒▓▓▓▒▒▒░░
+          ░░▒▒▒▒▒▒▒░░
+        '}
     };
 
 

@@ -1,9 +1,12 @@
 // code to run an animation! to use just copy it over to a new file and paste your ascii art into
 // the frames array and set the ArtHeight and ArtWidth and FrameCount and LoopCount variables
 // to whatever fits your art!
+// optional next step: make this thingy modular completeley so i dont have to change the code at all to run an animation! 
+// (i.e. make it so you can just pass in a file with the ascii art and it will figure out the rest of the stuff for you!)
 
 #include <ncurses.h>
 
+// make modular later!
 #define FrameCount 0 // Placeholde Val
 #define ArtHeight 0 // Placeholder Val
 #define ArtWidth 0 // Placeholder Val
