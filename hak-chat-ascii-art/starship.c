@@ -14,11 +14,11 @@ int main(void) {
     };
 
 
-   initscr();
-   noecho();
+   initscr(); // init screen
+   noecho(); // no echo
 
    int maxY, maxX; // hehe maxX looks funny
-   getmaxyx(stdscr, maxY, maxX); // fills in maxY and maxX with terminal's current height and with (y and x) (its y and then x because ncurses does height and then width lol) (also its getmaxYx and not getmaxXy lol so y comes first)
+   getmaxyx(stdscr /* means STanDard SCReen */, maxY, maxX); // fills in maxY and maxX with terminal's current height and with (y and x) (its y and then x because ncurses does height and then width lol) (also its getmaxYx and not getmaxXy lol so y comes first)
 
    // starting pos
    int y = maxY - ArtHeight;
