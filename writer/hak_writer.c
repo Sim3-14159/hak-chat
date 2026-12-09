@@ -18,11 +18,20 @@ static hakWriterResult answer_to_everything(const wchar_t *args)
     return (hakWriterResult){HAK_WRITER_COMMAND,
         L"42: the answer to life, the universe, and everything."};
 }
+static hakWriterResult aint_slack_buddy(const wchar_t *args)
+{
+    // whitespace after the name has already been skipped. anything left is an arg.
+    if (*args)
+        return (hakWriterResult){HAK_WRITER_ERROR, L"/:sob: takes no arguments."};
+    return (hakWriterResult){HAK_WRITER_COMMAND,
+        L"dude stop trying to do emojis. we dont like emojis here. boooo"};
+}
 
 //MARK: COMMANDS YIPEE
 // add commands here, otherwise we get an if statement for every thought we've ever had
 static const Command commands[] = {
     {L"/42", answer_to_everything},
+    {L"/:sob:", aint_slack_buddy},
 };
 
 hakWriterResult hak_writer_handle(const wchar_t *line)
