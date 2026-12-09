@@ -53,8 +53,9 @@ WString *render_message(const HakMessage *msg, size_t width)
         return NULL;
 
     size_t column = 0;
-    if (!append_wrapped(rendered, user, width, &column) ||
-        !append_wrapped(rendered, L": ", width, &column) ||
+    if (!append_wrapped(rendered, L"┌", width, &column) ||
+        !append_wrapped(rendered, user, width, &column) ||
+        !append_wrapped(rendered, L"──(Fake Time)────────────────────\n│ ", width, &column) ||
         !append_wrapped(rendered, msg->text, width, &column)) {
         ws_free(rendered);
         return NULL;

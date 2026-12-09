@@ -162,6 +162,7 @@ static void send_draft(WString *draft, size_t *cursor, wchar_t notice[NOTICE_SIZ
     // only wipe the draft after hakd says it saved the message.
     swprintf(notice, NOTICE_SIZE, L"%ls", result.reply ? result.reply : L"Sent :D"); // replace "Sent" with anything
     ws_clear(draft);
+    // ws_add_all(draft, , );
     *cursor = 0;
 }
 
@@ -176,7 +177,7 @@ int main(void)
     static const HakHistory test_history = {
         .items = {
             { .when = 1, .user = "Testuser1", .text = L"Content1" },
-            { .when = 2, .user = "testuser2", .text = L"Content\nNumber\n\ttwo" }
+            { .when = 2, .user = "testuser2", .text = L"This is a message! It's not being shown above the message box because I didn't have enough time to do that :(" }
         },
         .count = 2,
         .next = 2
