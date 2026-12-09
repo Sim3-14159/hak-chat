@@ -16,9 +16,9 @@ all: build/hak-chat build/hakd build/hak-chat-cli
 
 # the editor and CLI share command parsing and room code. the editor also
 # needs curses. hakd just needs the room code so it can save msgs.
-EDITOR_SOURCES = src/hak-chat.c src/wstring.c src/mwstring.c
+EDITOR_SOURCES = src/hak-chat.c src/wstring.c src/mwstring.c src/render.c
 WRITER_SOURCES = writer/hak_writer.c src/room.c
-EDITOR_HEADERS = src/wstring.h src/mwstring.h
+EDITOR_HEADERS = src/wstring.h src/mwstring.h src/render.h
 WRITER_HEADERS = writer/hak_writer.h src/room.h
 
 # headers are dependencies too. the pipe makes build/ exist first without

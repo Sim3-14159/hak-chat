@@ -4,6 +4,7 @@
 #include "hak_writer.h"
 #include "mwstring.h"
 #include "room.h"
+#include "render.h"
 #include "wstring.h"
 
 #include <locale.h>
@@ -171,9 +172,30 @@ int main(void)
     // let the send code show an error instead of letting SIGPIPE kill the editor.
     setlocale(LC_ALL, "");
     signal(SIGPIPE, SIG_IGN);
+    // Temporary sample history for exercising the message renderer.
+    static const HakHistory test_history = {
+        .items = {
+            { .when = 1, .user = "Testuser1", .text = L"Content1" },
+            { .when = 2, .user = "testuser2", .text = L"Content\nNumber\n\ttwo" }
+        },
+        .count = 2,
+        .next = 2
+    };
     WString *draft = ws_new();
     if (!draft)
         return 1;
+    for (size_t i = 0; i < test_history.count; i++) {
+        const HakMessage *message = hak_history_at(&test_history, i);
+        WString *rendered = render_message(message, 80);
+        if (!rendered ||
+            (i > 0 && !ws_add(draft, L'\n')) ||
+            !ws_add_all(draft, rendered->data, ws_count(rendered))) {
+            ws_free(rendered);
+            ws_free(draft);
+            return 1;
+        }
+        ws_free(rendered);
+    }
     size_t cursor = 0;
     int wanted_column = -1;
     wchar_t notice[NOTICE_SIZE] = {0};
